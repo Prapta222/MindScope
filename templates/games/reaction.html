@@ -1,0 +1,26 @@
+{% extends "base.html" %}
+{% load static %}
+
+{% block content %}
+
+<link rel="stylesheet" href="{% static 'css/games/reaction.css' %}">
+
+<h1>Reaction Speed Test</h1>
+
+<p id="instruction">
+Click Start
+</p>
+
+<div id="reactionBox">
+START
+</div>
+
+<h2 id="result"></h2>
+
+<button id="restart">
+Play Again
+</button>
+
+<script src="{% static 'js/games/reaction.js' %}"></script>
+
+{% endblock %}

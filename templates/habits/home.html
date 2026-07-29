@@ -1,0 +1,116 @@
+{% extends 'base.html' %}
+
+
+{% block content %}
+
+
+<div class="container mt-4">
+
+
+<h1>
+    Habit Tracker
+</h1>
+
+
+<h2>
+    Completion: {{percentage}}%
+</h2>
+
+
+
+<form method="POST">
+
+    {% csrf_token %}
+
+    {{form.as_p}}
+
+    <button type="submit">
+        Save Habit
+    </button>
+
+</form>
+
+
+
+<hr>
+
+
+
+<h2>
+    Your Habits
+</h2>
+
+
+
+{% for habit in habits %}
+
+
+<div class="card p-3 mb-3">
+
+
+<h3>
+    {{habit.habit_type}}
+</h3>
+
+
+
+{% if habit.today_completed %}
+
+
+<p>
+    Completed ✅
+</p>
+
+
+{% else %}
+
+
+<form method="POST" action="{% url 'complete_habit' habit.id %}">
+
+{% csrf_token %}
+
+<button type="submit">
+    Mark Complete
+</button>
+
+
+</form>
+
+
+{% endif %}
+
+
+
+<p>
+🔥 Streak:
+{{habit.streak}} days
+</p>
+
+
+<p>
+Created:
+{{habit.created_at}}
+</p>
+
+
+
+</div>
+
+
+
+{% empty %}
+
+
+<p>
+No habits added yet.
+</p>
+
+
+{% endfor %}
+
+
+
+</div>
+
+
+{% endblock %}

@@ -1,0 +1,96 @@
+{% extends "base.html" %}
+{% load static %}
+
+{% block content %}
+
+<link rel="stylesheet" href="{% static 'css/games/games.css' %}">
+
+<div class="container mt-5">
+
+    <h1 class="mb-4">
+        🧠 Brain Games
+    </h1>
+
+    <div class="game-grid">
+
+        <a href="{% url 'memory_game' %}" class="game-card">
+            <h3>Memory Game</h3>
+            <p>Improve memory.</p>
+        </a>
+
+        <a href="{% url 'reaction_game' %}" class="game-card">
+            <h3>Reaction Test</h3>
+            <p>Measure speed.</p>
+        </a>
+
+        <a href="{% url 'pattern_game' %}" class="game-card">
+            <h3>Pattern Recall</h3>
+            <p>Remember sequences.</p>
+        </a>
+
+        <a href="{% url 'color_game' %}" class="game-card">
+            <h3>Color Match</h3>
+            <p>Match colors quickly.</p>
+        </a>
+
+        <a href="{% url 'number_game' %}" class="game-card">
+            <h3>Number Memory</h3>
+            <p>Remember numbers.</p>
+        </a>
+
+    </div>
+
+    <hr>
+
+    <h2>Statistics</h2>
+
+    <div class="row text-center mb-4">
+
+        <div class="col">
+            <h4>Total Games</h4>
+            <h2>{{ total_games }}</h2>
+        </div>
+
+        <div class="col">
+            <h4>Best Score</h4>
+            <h2>{{ best_score }}</h2>
+        </div>
+
+        <div class="col">
+            <h4>Average Score</h4>
+            <h2>{{ average_score }}</h2>
+        </div>
+
+    </div>
+
+    <hr>
+
+    <h2>Recent Results</h2>
+
+    {% for game in results %}
+
+        <div class="result-card">
+
+            <strong>{{ game.game_name }}</strong>
+
+            <p>Score : {{ game.score }}</p>
+
+            <p>Accuracy : {{ game.accuracy }}%</p>
+
+            <p>Reaction : {{ game.reaction_time }} ms</p>
+
+            <p>Mistakes : {{ game.mistakes }}</p>
+
+            <p>{{ game.played_at|date:"d M Y H:i" }}</p>
+
+        </div>
+
+    {% empty %}
+
+        <p>No games played yet.</p>
+
+    {% endfor %}
+
+</div>
+
+{% endblock %}

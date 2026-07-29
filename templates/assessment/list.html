@@ -1,0 +1,73 @@
+{% extends "base.html" %}
+
+{% block content %}
+
+<div class="container mt-5">
+
+    <h1 class="mb-4">
+
+        Mental Health Assessments
+
+    </h1>
+
+    <p class="text-muted mb-5">
+
+        Choose an assessment below to evaluate your current mental wellbeing.
+
+    </p>
+
+    <div class="row">
+
+        {% for a in assessments %}
+
+        <div class="col-md-6 mb-4">
+
+            <div class="card shadow h-100">
+
+                <div class="card-body">
+
+                    <h3>
+
+                        {{ a.title }}
+
+                    </h3>
+
+                    <p>
+
+                        {{ a.description }}
+
+                    </p>
+
+                    <a
+
+                        href="{% url 'take_assessment' a.id %}"
+
+                        class="btn btn-primary"
+
+                    >
+
+                        Start Assessment
+
+                    </a>
+
+                </div>
+
+            </div>
+
+        </div>
+
+        {% empty %}
+
+        <div class="alert alert-warning">
+
+            No assessments available.
+
+        </div>
+
+        {% endfor %}
+
+    </div>
+
+</div>
+
+{% endblock %}

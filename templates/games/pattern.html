@@ -1,0 +1,48 @@
+{% extends "base.html" %}
+{% load static %}
+
+{% block content %}
+
+<link rel="stylesheet" href="{% static 'css/games/pattern.css' %}">
+
+<h1>Pattern Recall</h1>
+
+<h2>
+
+Level :
+
+<span id="level">
+
+1
+
+</span>
+
+</h2>
+
+<div id="board">
+
+<div class="box green" data-color="green"></div>
+
+<div class="box red" data-color="red"></div>
+
+<div class="box yellow" data-color="yellow"></div>
+
+<div class="box blue" data-color="blue"></div>
+
+</div>
+
+<h2 id="message">
+
+Watch Carefully...
+
+</h2>
+
+<button id="restart">
+
+Play Again
+
+</button>
+
+<script src="{% static 'js/games/pattern.js' %}"></script>
+
+{% endblock %}

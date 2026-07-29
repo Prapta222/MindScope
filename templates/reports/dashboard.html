@@ -1,0 +1,281 @@
+{% extends "base.html" %}
+{% load static %}
+
+{% block content %}
+
+<link rel="stylesheet" href="{% static 'css/reports/reports.css' %}">
+
+<div class="container mt-5">
+
+```
+<h1 class="text-center mb-5">
+
+    Mental Wellness Report
+
+</h1>
+
+<!-- Overall Score -->
+
+<div class="report-card overall-card">
+
+    <h2>
+
+        Overall Wellness Score
+
+    </h2>
+
+    <div class="overall-score">
+
+        {{ scores.overall }}%
+
+    </div>
+
+</div>
+
+<!-- Summary Cards -->
+
+<div class="report-grid">
+
+    <div class="report-card">
+
+        <h3>
+
+            Daily Check-in
+
+        </h3>
+
+        <p>
+
+            Entries
+
+        </p>
+
+        <h4>
+
+            {{ checkins.count }}
+
+        </h4>
+
+    </div>
+
+    <div class="report-card">
+
+        <h3>
+
+            Journal
+
+        </h3>
+
+        <p>
+
+            Total Entries
+
+        </p>
+
+        <h4>
+
+            {{ journals.count }}
+
+        </h4>
+
+    </div>
+
+    <div class="report-card">
+
+        <h3>
+
+            Habits
+
+        </h3>
+
+        <p>
+
+            Active Habits
+
+        </p>
+
+        <h4>
+
+            {{ habits.count }}
+
+        </h4>
+
+    </div>
+
+    <div class="report-card">
+
+        <h3>
+
+            Games
+
+        </h3>
+
+        <p>
+
+            Games Played
+
+        </p>
+
+        <h4>
+
+            {{ games.count }}
+
+        </h4>
+
+    </div>
+
+    <div class="report-card">
+
+        <h3>
+
+            Assessments
+
+        </h3>
+
+        <p>
+
+            Assessments Taken
+
+        </p>
+
+        <h4>
+
+            {{ assessments.count }}
+
+        </h4>
+
+    </div>
+
+</div>
+
+<!-- Score Breakdown -->
+
+<div class="report-card mt-5">
+
+    <h2>
+
+        Wellness Score Breakdown
+
+    </h2>
+
+    <table class="table table-striped mt-3">
+
+        <thead>
+
+            <tr>
+
+                <th>Category</th>
+
+                <th>Score</th>
+
+            </tr>
+
+        </thead>
+
+        <tbody>
+
+            <tr>
+
+                <td>Assessment</td>
+
+                <td>{{ scores.assessment }}%</td>
+
+            </tr>
+
+            <tr>
+
+                <td>Daily Check-in</td>
+
+                <td>{{ scores.checkin }}%</td>
+
+            </tr>
+
+            <tr>
+
+                <td>Habits</td>
+
+                <td>{{ scores.habits }}%</td>
+
+            </tr>
+
+            <tr>
+
+                <td>Journal</td>
+
+                <td>{{ scores.journal }}%</td>
+
+            </tr>
+
+            <tr>
+
+                <td>Games</td>
+
+                <td>{{ scores.games }}%</td>
+
+            </tr>
+
+        </tbody>
+
+    </table>
+
+</div>
+
+<!-- Charts Placeholder -->
+
+<div class="report-card mt-5">
+
+    <h2>
+
+        Analytics
+
+    </h2>
+
+    <p>
+
+        Mood Trends, Habit Completion, Game Progress, and Journal Activity charts will appear here.
+
+    </p>
+
+</div>
+
+<!-- Recommendations -->
+
+<div class="report-card mt-5">
+
+    <h2>
+
+        Recommendations
+
+   </h2>
+
+  <ul class="recommendation-list">
+
+    <li>
+        Complete your Daily Check-in every day.
+    </li>
+
+    <li>
+        Maintain your habit streaks.
+    </li>
+
+    <li>
+        Write journals consistently.
+    </li>
+
+    <li>
+        Play brain games to improve focus and memory.
+    </li>
+
+    <li>
+        Take assessments regularly to monitor your wellness.
+    </li>
+
+</ul>
+
+</div>
+
+</div>
+
+<script src="{% static 'js/reports/reports.js' %}"></script>
+
+{% endblock %}

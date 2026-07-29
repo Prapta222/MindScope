@@ -1,0 +1,55 @@
+{% extends 'base.html' %}
+
+
+{% block content %}
+
+
+<h1>Mood Tracker</h1>
+
+
+<form method="POST">
+
+{% csrf_token %}
+
+{{form.as_p}}
+
+<button type="submit">
+Save Mood
+</button>
+
+</form>
+
+
+
+<h2>Your Mood History</h2>
+
+
+{% for mood in moods %}
+
+<div>
+
+<h3>
+{{mood.emoji}}
+</h3>
+
+<p>
+{{mood.note}}
+</p>
+
+<p>
+{{mood.date}}
+</p>
+
+</div>
+
+<hr>
+
+
+{% empty %}
+
+<p>No moods recorded</p>
+
+{% endfor %}
+
+
+{% endblock %}

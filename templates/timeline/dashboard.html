@@ -1,0 +1,437 @@
+{% extends "base.html" %}
+{% load static %}
+
+
+{% block content %}
+
+<link rel="stylesheet"
+href="{% static 'css/timeline/dashboard.css' %}">
+
+
+<div class="container py-5">
+
+
+    <h2 class="mb-3">
+        MindScope
+    </h2>
+
+
+    <h3 class="mb-5">
+        Personal Analytics Dashboard
+    </h3>
+
+
+
+    <!-- Statistics Cards -->
+
+    <div class="row g-4">
+
+
+        <div class="col-md-3">
+            <div class="stat-card">
+                <h5>Assessments</h5>
+                <h2>{{ overview.assessment_count }}</h2>
+            </div>
+        </div>
+
+
+
+        <div class="col-md-3">
+            <div class="stat-card">
+                <h5>Daily Check-ins</h5>
+                <h2>{{ overview.checkin_count }}</h2>
+            </div>
+        </div>
+
+
+
+        <div class="col-md-3">
+            <div class="stat-card">
+                <h5>Habits</h5>
+                <h2>{{ overview.habit_count }}</h2>
+            </div>
+        </div>
+
+
+
+        <div class="col-md-3">
+            <div class="stat-card">
+                <h5>Journals</h5>
+                <h2>{{ overview.journal_count }}</h2>
+            </div>
+        </div>
+
+
+
+        <div class="col-md-3">
+            <div class="stat-card">
+                <h5>Brain Games</h5>
+                <h2>{{ overview.game_count }}</h2>
+            </div>
+        </div>
+
+
+
+        <div class="col-md-3">
+            <div class="stat-card">
+                <h5>Journal Words</h5>
+                <h2>{{ overview.journal_words }}</h2>
+            </div>
+        </div>
+
+
+
+        <div class="col-md-3">
+            <div class="stat-card">
+                <h5>Habit Completion</h5>
+                <h2>{{ overview.habit_completion }}%</h2>
+            </div>
+        </div>
+
+
+
+        <div class="col-md-3">
+            <div class="stat-card">
+                <h5>Wellness Score</h5>
+                <h2>{{ wellness.score }}</h2>
+                <p>{{ wellness.status }}</p>
+            </div>
+        </div>
+
+
+    </div>
+
+
+
+
+
+    <!-- Latest Activity -->
+
+
+    <div class="row mt-5">
+
+
+        <div class="col-md-4">
+
+            <div class="stat-card">
+
+                <h5>
+                    Latest Assessment
+                </h5>
+
+
+                {% if overview.latest_assessment %}
+
+                    <p>
+                        Score:
+                        {{ overview.latest_assessment.score }}
+                    </p>
+
+                    <small>
+                        {{ overview.latest_assessment.created_at }}
+                    </small>
+
+                {% else %}
+
+                    <p>
+                        No assessment yet
+                    </p>
+
+                {% endif %}
+
+            </div>
+
+        </div>
+
+
+
+
+
+        <div class="col-md-4">
+
+            <div class="stat-card">
+
+                <h5>
+                    Latest Check-in
+                </h5>
+
+
+                {% if overview.latest_checkin %}
+
+                    <p>
+                        Mood:
+                        {{ overview.latest_checkin.mood }}
+                    </p>
+
+                    <small>
+                        {{ overview.latest_checkin.created }}
+                    </small>
+
+                {% else %}
+
+                    <p>
+                        No check-in yet
+                    </p>
+
+                {% endif %}
+
+
+            </div>
+
+        </div>
+
+
+
+
+
+        <div class="col-md-4">
+
+            <div class="stat-card">
+
+                <h5>
+                    Latest Game
+                </h5>
+
+
+                {% if overview.latest_game %}
+
+                    <p>
+                        Score:
+                        {{ overview.latest_game.score }}
+                    </p>
+
+                    <small>
+                        {{ overview.latest_game.created_at }}
+                    </small>
+
+                {% else %}
+
+                    <p>
+                        No game played yet
+                    </p>
+
+                {% endif %}
+
+
+            </div>
+
+        </div>
+
+
+    </div>
+
+
+
+
+
+
+    <!-- Charts -->
+
+
+    <div class="row mt-5">
+
+
+        <div class="col-md-6">
+            <div class="chart-card">
+                <h4>Assessment Progress</h4>
+                <canvas id="assessmentChart"></canvas>
+            </div>
+        </div>
+
+
+        <div class="col-md-6">
+            <div class="chart-card">
+                <h4>Mood Trend</h4>
+                <canvas id="moodChart"></canvas>
+            </div>
+        </div>
+
+
+    </div>
+
+
+
+
+
+    <div class="row mt-4">
+
+
+        <div class="col-md-6">
+            <div class="chart-card">
+                <h4>Stress Level</h4>
+                <canvas id="stressChart"></canvas>
+            </div>
+        </div>
+
+
+
+        <div class="col-md-6">
+            <div class="chart-card">
+                <h4>Energy Level</h4>
+                <canvas id="energyChart"></canvas>
+            </div>
+        </div>
+
+
+    </div>
+
+
+
+
+
+    <div class="row mt-4">
+
+
+        <div class="col-md-6">
+            <div class="chart-card">
+                <h4>Sleep Pattern</h4>
+                <canvas id="sleepChart"></canvas>
+            </div>
+        </div>
+
+
+
+        <div class="col-md-6">
+            <div class="chart-card">
+                <h4>Water Intake</h4>
+                <canvas id="waterChart"></canvas>
+            </div>
+        </div>
+
+
+    </div>
+
+
+
+
+
+    <div class="row mt-4">
+
+
+        <div class="col-md-6">
+            <div class="chart-card">
+                <h4>Habit Completion</h4>
+                <canvas id="habitChart"></canvas>
+            </div>
+        </div>
+
+
+
+        <div class="col-md-6">
+            <div class="chart-card">
+                <h4>Journal Activity</h4>
+                <canvas id="journalChart"></canvas>
+            </div>
+        </div>
+
+
+    </div>
+
+
+
+
+
+    <div class="row mt-4">
+
+
+        <div class="col-md-6">
+            <div class="chart-card">
+                <h4>Reaction Game Performance</h4>
+                <canvas id="reactionChart"></canvas>
+            </div>
+        </div>
+
+
+
+        <div class="col-md-6">
+            <div class="chart-card">
+                <h4>Memory Game Performance</h4>
+                <canvas id="memoryChart"></canvas>
+            </div>
+        </div>
+
+
+    </div>
+
+
+
+</div>
+
+
+
+
+
+<!-- Send Django data to JavaScript -->
+
+
+{{ assessment_chart|json_script:"assessment-data" }}
+{{ mood_chart|json_script:"mood-data" }}
+{{ stress_chart|json_script:"stress-data" }}
+{{ energy_chart|json_script:"energy-data" }}
+{{ sleep_chart|json_script:"sleep-data" }}
+{{ water_chart|json_script:"water-data" }}
+{{ habit_chart|json_script:"habit-data" }}
+{{ journal_chart|json_script:"journal-data" }}
+{{ reaction_chart|json_script:"reaction-data" }}
+{{ memory_chart|json_script:"memory-data" }}
+
+
+<script>
+
+const dashboardData = {
+
+    assessment: JSON.parse(
+        document.getElementById("assessment-data").textContent
+    ),
+
+    mood: JSON.parse(
+        document.getElementById("mood-data").textContent
+    ),
+
+    stress: JSON.parse(
+        document.getElementById("stress-data").textContent
+    ),
+
+    energy: JSON.parse(
+        document.getElementById("energy-data").textContent
+    ),
+
+    sleep: JSON.parse(
+        document.getElementById("sleep-data").textContent
+    ),
+
+    water: JSON.parse(
+        document.getElementById("water-data").textContent
+    ),
+
+    habit: JSON.parse(
+        document.getElementById("habit-data").textContent
+    ),
+
+    journal: JSON.parse(
+        document.getElementById("journal-data").textContent
+    ),
+
+    reaction: JSON.parse(
+        document.getElementById("reaction-data").textContent
+    ),
+
+    memory: JSON.parse(
+        document.getElementById("memory-data").textContent
+    )
+
+};
+
+</script>
+
+
+
+
+
+<script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+
+
+<script src="{% static 'js/timeline/dashboard.js' %}"></script>
+
+
+{% endblock %}

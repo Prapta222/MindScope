@@ -1,0 +1,137 @@
+{% extends "base.html" %}
+
+{% block content %}
+
+<div class="container mt-4">
+
+    <div class="d-flex justify-content-between align-items-center mb-4">
+        <h2>My Journal</h2>
+
+        <a href="{% url 'add_journal' %}" class="btn btn-primary">
+            + Add Journal
+        </a>
+    </div>
+
+    <!-- Statistics -->
+    <div class="row mb-4">
+
+        <div class="col-md-4">
+            <div class="card shadow-sm text-center">
+                <div class="card-body">
+                    <h5>Total Entries</h5>
+                    <h2>{{ total_entries }}</h2>
+                </div>
+            </div>
+        </div>
+
+        <div class="col-md-4">
+            <div class="card shadow-sm text-center">
+                <div class="card-body">
+                    <h5>Average Stress</h5>
+                    <h2>{{ average_stress }}/10</h2>
+                </div>
+            </div>
+        </div>
+
+        <div class="col-md-4">
+            <div class="card shadow-sm text-center">
+                <div class="card-body">
+                    <h5>Average Sleep</h5>
+                    <h2>{{ average_sleep }} hrs</h2>
+                </div>
+            </div>
+        </div>
+
+    </div>
+
+    <!-- Search -->
+    <form method="GET" class="mb-4">
+
+        <div class="input-group">
+
+            <input
+                type="text"
+                class="form-control"
+                name="search"
+                placeholder="Search journals..."
+                value="{{ request.GET.search }}">
+
+            <button class="btn btn-outline-primary" type="submit">
+                Search
+            </button>
+
+        </div>
+
+    </form>
+
+    <!-- Journal List -->
+
+    {% if journals %}
+
+        {% for journal in journals %}
+
+        <div class="card shadow-sm mb-3">
+
+            <div class="card-body">
+
+                <h4>{{ journal.title }}</h4>
+
+                <p class="text-muted">
+                    {{ journal.created_at|date:"F d, Y - h:i A" }}
+                </p>
+
+                <p>
+                    {{ journal.content|truncatewords:35 }}
+                </p>
+
+                <div class="mb-3">
+
+                    <span class="badge bg-primary">
+                        Mood: {{ journal.mood }}
+                    </span>
+
+                    <span class="badge bg-warning text-dark">
+                        Stress: {{ journal.stress_level }}/10
+                    </span>
+
+                    <span class="badge bg-success">
+                        Sleep: {{ journal.sleep_hours }} hrs
+                    </span>
+
+                </div>
+
+                <a href="{% url 'journal_detail' journal.id %}" class="btn btn-info btn-sm">
+                    View
+                </a>
+
+                <a href="{% url 'edit_journal' journal.id %}" class="btn btn-warning btn-sm">
+                    Edit
+                </a>
+
+                <a href="{% url 'delete_journal' journal.id %}"
+                   class="btn btn-danger btn-sm"
+                   onclick="return confirm('Delete this journal?');">
+                    Delete
+                </a>
+
+            </div>
+
+        </div>
+
+        {% endfor %}
+
+    {% else %}
+
+        <div class="alert alert-info text-center">
+
+            <h5>No journal entries found.</h5>
+
+            <p>Start writing your first journal entry.</p>
+
+        </div>
+
+    {% endif %}
+
+</div>
+
+{% endblock %}

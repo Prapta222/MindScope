@@ -1,0 +1,30 @@
+{% extends 'base.html' %}
+{% load static %}
+
+
+
+{% block content %}
+
+
+<h1>
+Add Game Result
+</h1>
+
+
+<form method="POST">
+
+{% csrf_token %}
+
+
+{{form.as_p}}
+
+
+<button>
+Save
+</button>
+
+
+</form>
+
+<link rel="stylesheet" href="{% static 'games/css/games.css' %}">
+{% endblock %}

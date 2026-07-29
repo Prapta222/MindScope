@@ -1,0 +1,50 @@
+.recommendation-card{
+    width:100%;
+    margin-bottom:30px;
+    border:none;
+    border-radius:15px;
+    overflow:hidden;
+    box-shadow:0 6px 20px rgba(0,0,0,.08);
+}
+
+.recommendation-card .card-header{
+    background:linear-gradient(135deg,#2563eb,#0f766e);
+    color:#fff;
+    padding:18px 25px;
+}
+
+.recommendation-card .card-header h3{
+    margin:0;
+    font-size:24px;
+}
+
+.recommendation-card .card-body{
+    padding:25px;
+    background:#fff;
+}
+
+.recommendation-card ul{
+    margin:0;
+    padding:0;
+    list-style:none;
+}
+
+.recommendation-card li{
+    display:flex;
+    align-items:flex-start;
+    gap:12px;
+    margin-bottom:16px;
+    line-height:1.7;
+    font-size:17px;
+
+    white-space:normal;
+    overflow-wrap:anywhere;
+    word-break:break-word;
+}
+
+.recommendation-card li::before{
+    content:"✔";
+    color:#16a34a;
+    font-weight:bold;
+    flex-shrink:0;
+}

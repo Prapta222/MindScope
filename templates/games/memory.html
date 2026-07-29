@@ -1,0 +1,61 @@
+{% extends "base.html" %}
+{% load static %}
+
+{% block content %}
+
+<div class="container mt-5">
+
+    <h2 class="text-center mb-4">
+        🧠 Memory Match
+    </h2>
+
+    <div class="row text-center mb-4">
+
+        <div class="col">
+            <h5>Moves</h5>
+            <h3 id="moves">0</h3>
+        </div>
+
+        <div class="col">
+            <h5>Matches</h5>
+            <h3 id="matches">0</h3>
+        </div>
+
+        <div class="col">
+            <h5>Time</h5>
+            <h3 id="timer">0</h3>
+        </div>
+
+    </div>
+
+    <div id="game-board" class="memory-board"></div>
+
+    <div class="text-center mt-4">
+        <button class="btn btn-primary" onclick="startGame()">
+            Restart
+        </button>
+    </div>
+
+    <div id="result-box"
+         class="card mt-5 p-4 text-center"
+         style="display:none;">
+
+        <h2>🎉 Congratulations!</h2>
+
+        <h4 id="final-score"></h4>
+
+        <h5 id="final-moves"></h5>
+
+        <h5 id="final-time"></h5>
+
+        <button class="btn btn-success mt-3" onclick="startGame()">
+            Play Again
+        </button>
+
+    </div>
+
+</div>
+<link rel="stylesheet" href="{% static 'css/games/games.css' %}">
+
+<script src="{% static 'js/games/memory.js' %}"></script>
+{% endblock %}

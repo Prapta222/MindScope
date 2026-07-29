@@ -1,0 +1,77 @@
+{% extends "base.html" %}
+
+{% block content %}
+
+<div class="container mt-5">
+
+    <h1>
+        Welcome {{ user.username }}
+    </h1>
+
+    <p>
+        Your personal mental wellness dashboard.
+    </p>
+
+    <div class="dashboard-grid">
+
+        <a href="/assessment/" class="dashboard-card">
+            <h2>Assessment</h2>
+            <p>Take a mental health assessment.</p>
+        </a>
+
+        <a href="/checkin/" class="dashboard-card">
+            <h2>Daily Check-in</h2>
+            <p>Complete today's wellness check.</p>
+        </a>
+
+        
+
+        <a href="/timeline/" class="dashboard-card">
+            <h2>Mood Timeline</h2>
+            <p>View your mood history.</p>
+        </a>
+
+        <a href="/journal/" class="dashboard-card">
+            <h2>Journal</h2>
+            <p>Write your daily journal.</p>
+        </a>
+
+        <a href="/habits/" class="dashboard-card">
+            <h2>Habit Tracker</h2>
+            <p>Track healthy habits.</p>
+        </a>
+
+        <a href="/games/" class="dashboard-card">
+            <h2>Games</h2>
+            <p>Relax with wellness games.</p>
+        </a>
+
+        <a href="/reports/" class="dashboard-card">
+            <h2>Reports</h2>
+            <p>View your reports.</p>
+        </a>
+
+        <a href="/recommendation/" class="dashboard-card">
+            <h2>Recommendations</h2>
+            <p>See personalized suggestions.</p>
+        </a>
+
+    </div>
+
+    <div class="card shadow-sm p-4 mt-5">
+
+        <h3>Daily Wellness Check-in</h3>
+
+        <p>
+            Complete today's check-in to update your wellness score and receive personalized insights.
+        </p>
+
+        <a href="/checkin/" class="btn btn-success">
+            Start Check-in
+        </a>
+
+    </div>
+
+</div>
+
+{% endblock %}

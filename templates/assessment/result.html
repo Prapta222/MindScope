@@ -1,0 +1,61 @@
+{% extends "base.html" %}
+
+{% block content %}
+
+<div class="container mt-5">
+
+    <div class="card shadow p-5">
+
+        <h1>
+
+            Assessment Completed
+
+        </h1>
+
+        <hr>
+
+        <h3>
+
+            Your Score
+
+        </h3>
+
+        <h1 class="text-primary">
+
+            {{ result.score }}
+
+        </h1>
+
+        <br>
+
+        <h3>
+
+            Feedback
+
+        </h3>
+
+        <p>
+
+            {{ result.feedback }}
+
+        </p>
+
+        <hr>
+
+        <a
+
+            href="/dashboard/"
+
+            class="btn btn-success"
+
+        >
+
+            Back to Dashboard
+
+        </a>
+
+    </div>
+
+</div>
+
+{% endblock %}

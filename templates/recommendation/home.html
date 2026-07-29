@@ -1,0 +1,66 @@
+{% extends "base.html" %}
+{% load static %}
+
+{% block content %}
+<link rel="stylesheet" href="{% static 'css/recommendation/recommendation.css' %}">
+
+<div class="container mt-5">
+
+
+<h1 class="text-center mb-5">
+    🌱 Your Recommendations
+</h1>
+
+
+
+{% for category, items in recommendations.items %}
+
+
+<div class="card recommendation-card mb-4">
+
+
+<div class="card-header">
+
+<h3>
+{{ category }}
+
+</h3>
+
+</div>
+
+
+
+<div class="card-body">
+
+
+<ul>
+
+
+{% for item in items %}
+
+<li>
+{{ item }}
+</li>
+
+
+{% endfor %}
+
+
+</ul>
+
+
+</div>
+
+
+</div>
+
+
+
+{% endfor %}
+
+
+
+</div>
+
+
+{% endblock %}

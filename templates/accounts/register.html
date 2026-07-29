@@ -1,0 +1,146 @@
+{% extends "base.html" %}
+
+{% load static %}
+
+{% block content %}
+
+<link rel="stylesheet" href="{% static 'css/style.css' %}">
+
+
+<div class="auth-container">
+
+    <div class="auth-card">
+
+        <h2>Create Account</h2>
+
+        <p class="subtitle">
+            Join MindScope and start your wellness journey
+        </p>
+
+
+        <form method="POST" enctype="multipart/form-data">
+
+            {% csrf_token %}
+
+
+            <div class="form-group">
+
+                <label>Username</label>
+
+                {{ form.username }}
+
+            </div>
+
+
+
+            <div class="form-group">
+
+                <label>Email</label>
+
+                {{ form.email }}
+
+            </div>
+
+
+
+            <div class="form-group">
+
+                <label>Password</label>
+
+                {{ form.password1 }}
+
+            </div>
+
+
+
+            <div class="form-group">
+
+                <label>Confirm Password</label>
+
+                {{ form.password2 }}
+
+            </div>
+
+
+
+            <hr>
+
+
+            <h3>Personal Information</h3>
+
+
+
+            <div class="form-group">
+
+                <label>Full Name</label>
+
+                {{ form.full_name }}
+
+            </div>
+
+
+
+            <div class="form-group">
+
+                <label>Date of Birth</label>
+
+                {{ form.birth_date }}
+
+            </div>
+
+
+
+            <div class="form-group">
+
+                <label>City</label>
+
+                {{ form.city }}
+
+            </div>
+
+
+
+            <div class="form-group">
+
+                <label>Occupation</label>
+
+                {{ form.occupation }}
+
+            </div>
+
+
+
+            <div class="form-group">
+
+                <label>Gender</label>
+
+                {{ form.gender }}
+
+            </div>
+
+
+
+            <div class="form-group">
+
+                <label>Wellness Goal</label>
+
+                {{ form.wellness_goal }}
+
+            </div>
+
+
+
+            <button type="submit" class="btn-auth">
+                Create Account
+            </button>
+
+
+        </form>
+
+
+    </div>
+
+</div>
+
+
+{% endblock %}

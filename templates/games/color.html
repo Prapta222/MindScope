@@ -1,0 +1,39 @@
+{% extends "base.html" %}
+{% load static %}
+
+{% block content %}
+
+<link rel="stylesheet" href="{% static 'css/games/color.css' %}">
+
+<div class="color-container">
+
+    <h1>Color Match</h1>
+
+    <p>
+        Select the color of the text,
+        not the written word.
+    </p>
+
+    <h2 id="score">
+        Score : 0
+    </h2>
+
+    <h3 id="timer">
+        30
+    </h3>
+
+    <h1 id="word">
+        RED
+    </h1>
+
+    <div id="buttons"></div>
+
+    <button id="startBtn">
+        Start
+    </button>
+
+</div>
+
+<script src="{% static 'js/games/color.js' %}"></script>
+
+{% endblock %}

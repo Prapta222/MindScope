@@ -1,0 +1,91 @@
+{% extends "base.html" %}
+{% load static %}
+
+{% block content %}
+
+<link rel="stylesheet" href="{% static 'css/checkin/checkin.css' %}">
+
+<div class="container mt-5">
+
+    <h2 class="mb-4">
+
+        Check-in History
+
+    </h2>
+
+    {% for item in checkins %}
+
+    <div class="card shadow-sm mb-3">
+
+        <div class="card-body">
+
+            <h5>
+
+                {{ item.created }}
+
+            </h5>
+
+            <p>
+
+                Mood :
+                {{ item.get_mood_display }}
+
+            </p>
+
+            <p>
+
+                Energy :
+                {{ item.energy }}/10
+
+            </p>
+
+            <p>
+
+                Stress :
+                {{ item.stress }}/10
+
+            </p>
+
+            <p>
+
+                Sleep :
+                {{ item.sleep_hours }}
+                hours
+
+            </p>
+
+            <p>
+
+                Water :
+                {{ item.water_glasses }}
+                glasses
+
+            </p>
+
+            {% if item.note %}
+
+            <p>
+
+                {{ item.note }}
+
+            </p>
+
+            {% endif %}
+
+        </div>
+
+    </div>
+
+    {% empty %}
+
+    <div class="alert alert-info">
+
+        No check-ins found.
+
+    </div>
+
+    {% endfor %}
+
+</div>
+
+{% endblock %}
